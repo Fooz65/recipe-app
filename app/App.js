@@ -1,5 +1,13 @@
+import React, { useState } from 'react';
+import LoginScreen from './screens/LoginScreen';
 import SignupScreen from './screens/SignupScreen';
 
 export default function App() {
-  return <SignupScreen />;
+  const [screen, setScreen] = useState('login');
+
+  if (screen === 'signup') {
+    return <SignupScreen onGoToLogin={() => setScreen('login')} />;
+  }
+
+  return <LoginScreen onGoToSignup={() => setScreen('signup')} />;
 }

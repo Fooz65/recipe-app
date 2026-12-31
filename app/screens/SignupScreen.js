@@ -4,12 +4,12 @@ import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 export default function SignupScreen() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
-  // PLACE 1: password line goes here
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   function handleSignup() {
-    // PLACE 2: add password to the line below
-    if (username === '' || email === '') {
+    
+    if (username === '' || email === '' || password === '') {
       setError('Please fill in all fields');
       return;
     }
@@ -32,7 +32,13 @@ export default function SignupScreen() {
         value={email}
         onChangeText={setEmail}
       />
-      {/* PLACE 3: password box goes here */}
+      <TextInput
+  style={styles.input}
+  secureTextEntry
+  placeholder="Password"
+  value={password}
+  onChangeText={setPassword}
+/>
       {error !== '' && <Text style={styles.error}>{error}</Text>}
       <Button title="Sign Up" onPress={handleSignup} />
       <Text style={{ marginTop: 16 }}>Already have an account? Log in</Text>
