@@ -27,3 +27,31 @@ export async function readSavedText() {
   const text = await AsyncStorage.getItem(KEY);
   return text || 'Nothing saved';
 }
+
+const SETTINGS_KEY = 'settings';
+
+export const defaultSettings = {
+  name: '',
+  showTime: true,
+  notifications: false,
+};
+
+// Read the saved settings
+export async function loadSettings() {
+  try {
+    const text = await AsyncStorage.getItem(SETTINGS_KEY);
+    return text ? { ...defaultSettings, ...JSON.parse(text) } : defaultSettings;
+  } catch (error) {
+    console.log('Could not load settings', error);
+    return defaultSettings;
+  }
+}
+
+// Save the settings
+export async function saveSettings(settings) {
+  try {
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch (error) {
+    console.log('Could not save settings', error);
+  }
+}

@@ -5,17 +5,28 @@ import HomeScreen from './screens/HomeScreen';
 import DetailScreen from './screens/DetailScreen';
 import FavoritesScreen from './screens/FavoritesScreen';
 import OnlineScreen from './screens/OnlineScreen';
-import { loadFavorites, saveFavorites } from './screens/storage';
+import SettingsMenu from './screens/SettingsMenu';
+import SettingsScreen from './screens/SettingsScreen';
+import NotificationsScreen from './screens/NotificationsScreen';
+import {
+  loadFavorites,
+  saveFavorites,
+  loadSettings,
+  saveSettings,
+  defaultSettings,
+} from './screens/storage';
 
 export default function App() {
   const [screen, setScreen] = useState('login');
   const [recipe, setRecipe] = useState(null);
   const [previousScreen, setPreviousScreen] = useState('home');
   const [favorites, setFavorites] = useState([]);
+  const [settings, setSettings] = useState(defaultSettings);
 
-  // Load the saved favorites when the app starts
+  // Load the saved data when the app starts
   useEffect(() => {
     loadFavorites().then(setFavorites);
+    loadSettings().then(setSettings);
   }, []);
 
   function openRecipe(item) {
@@ -36,6 +47,16 @@ export default function App() {
     saveFavorites(newFavorites);
   }
 
+  function changeSettings(newSettings) {
+    setSettings(newSettings);
+    saveSettings(newSettings);
+  }
+
+  function clearFavorites() {
+    setFavorites([]);
+    saveFavorites([]);
+  }
+
   if (screen === 'signup') {
     return <SignupScreen onGoToLogin={() => setScreen('login')} />;
   }
@@ -43,9 +64,36 @@ export default function App() {
   if (screen === 'home') {
     return (
       <HomeScreen
+        settings={settings}
         onOpenRecipe={openRecipe}
         onOpenFavorites={() => setScreen('favorites')}
         onOpenOnline={() => setScreen('online')}
+        onOpenMenu={() => setScreen('menu')}
+      />
+    );
+  }
+
+  if (screen === 'menu') {
+    return <SettingsMenu onSelect={setScreen} onBack={() => setScreen('home')} />;
+  }
+
+  if (screen === 'settings') {
+    return (
+      <SettingsScreen
+        settings={settings}
+        onChange={changeSettings}
+        onClearFavorites={clearFavorites}
+        onBack={() => setScreen('menu')}
+      />
+    );
+  }
+
+  if (screen === 'notifications') {
+    return (
+      <NotificationsScreen
+        settings={settings}
+        onChange={changeSettings}
+        onBack={() => setScreen('menu')}
       />
     );
   }

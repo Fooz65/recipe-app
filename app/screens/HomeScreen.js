@@ -1,8 +1,14 @@
-import { View, Text, FlatList, Button, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Button, TouchableOpacity, StyleSheet } from 'react-native';
 import { recipes } from './recipes';
 import RecipeCard from './RecipeCard';
 
-export default function HomeScreen({ onOpenRecipe, onOpenFavorites, onOpenOnline }) {
+export default function HomeScreen({
+  settings,
+  onOpenRecipe,
+  onOpenFavorites,
+  onOpenOnline,
+  onOpenMenu,
+}) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -10,6 +16,9 @@ export default function HomeScreen({ onOpenRecipe, onOpenFavorites, onOpenOnline
           <Text style={styles.logoIcon}>🍲</Text>
         </View>
         <Text style={styles.headerTitle}>My Recipe App</Text>
+        <TouchableOpacity onPress={onOpenMenu} accessibilityLabel="Open menu">
+          <Text style={styles.menuIcon}>☰</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.buttons}>
@@ -21,13 +30,20 @@ export default function HomeScreen({ onOpenRecipe, onOpenFavorites, onOpenOnline
         </View>
       </View>
 
+      {settings.name !== '' && (
+        <Text style={styles.hello}>Hello, {settings.name}!</Text>
+      )}
       <Text style={styles.subtitle}>Popular recipes</Text>
 
       <FlatList
         data={recipes}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <RecipeCard recipe={item} onPress={() => onOpenRecipe(item)} />
+          <RecipeCard
+            recipe={item}
+            showTime={settings.showTime}
+            onPress={() => onOpenRecipe(item)}
+          />
         )}
       />
     </View>
@@ -55,6 +71,8 @@ const styles = StyleSheet.create({
   },
   logoIcon: { fontSize: 24 },
   headerTitle: { color: '#fff', fontSize: 22, fontWeight: 'bold', flex: 1 },
+  menuIcon: { color: '#fff', fontSize: 30, paddingHorizontal: 8 },
+  hello: { fontSize: 18, fontWeight: 'bold', marginHorizontal: 16, marginTop: 16 },
   buttons: { flexDirection: 'row', paddingHorizontal: 12, paddingTop: 16 },
   button: { flex: 1, marginHorizontal: 4 },
   subtitle: { fontSize: 18, margin: 16 },

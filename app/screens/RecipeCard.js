@@ -1,6 +1,6 @@
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 
-export default function RecipeCard({ recipe, onPress }) {
+export default function RecipeCard({ recipe, onPress, showTime = true }) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress}>
       {recipe.image ? (
@@ -10,7 +10,7 @@ export default function RecipeCard({ recipe, onPress }) {
       )}
       <View style={styles.cardText}>
         <Text style={styles.name}>{recipe.name}</Text>
-        <Text style={styles.time}>{recipe.time}</Text>
+        {showTime && <Text style={styles.time}>{recipe.time}</Text>}
       </View>
       <Text style={styles.arrow}>➜</Text>
     </TouchableOpacity>
