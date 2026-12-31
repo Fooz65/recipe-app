@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 
-export default function SignupScreen() {
+export default function  SignupScreen({ onGoToLogin }) {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   function handleSignup() {
-    
     if (username === '' || email === '' || password === '') {
       setError('Please fill in all fields');
       return;
@@ -41,7 +40,7 @@ export default function SignupScreen() {
 />
       {error !== '' && <Text style={styles.error}>{error}</Text>}
       <Button title="Sign Up" onPress={handleSignup} />
-      <Text style={{ marginTop: 16 }}>Already have an account? Log in</Text>
+      <Text style={{ marginTop: 16 }} onPress={onGoToLogin}>Already have an account? Log in</Text>
     </View>
   );
 }
