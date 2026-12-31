@@ -1,7 +1,8 @@
-import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Button, StyleSheet } from 'react-native';
 import { recipes } from './recipes';
+import RecipeCard from './RecipeCard';
 
-export default function HomeScreen({ onOpenRecipe }) {
+export default function HomeScreen({ onOpenRecipe, onOpenFavorites, onOpenOnline }) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -11,20 +12,22 @@ export default function HomeScreen({ onOpenRecipe }) {
         <Text style={styles.headerTitle}>My Recipe App</Text>
       </View>
 
+      <View style={styles.buttons}>
+        <View style={styles.button}>
+          <Button title="Favorites" onPress={onOpenFavorites} />
+        </View>
+        <View style={styles.button}>
+          <Button title="Online recipes" onPress={onOpenOnline} />
+        </View>
+      </View>
+
       <Text style={styles.subtitle}>Popular recipes</Text>
 
       <FlatList
         data={recipes}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.card} onPress={() => onOpenRecipe(item)}>
-            <Text style={styles.emoji}>{item.emoji}</Text>
-            <View style={styles.cardText}>
-              <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.time}>{item.time}</Text>
-            </View>
-            <Text style={styles.arrow}>➜</Text>
-          </TouchableOpacity>
+          <RecipeCard recipe={item} onPress={() => onOpenRecipe(item)} />
         )}
       />
     </View>
@@ -52,20 +55,7 @@ const styles = StyleSheet.create({
   },
   logoIcon: { fontSize: 24 },
   headerTitle: { color: '#fff', fontSize: 22, fontWeight: 'bold', flex: 1 },
+  buttons: { flexDirection: 'row', paddingHorizontal: 12, paddingTop: 16 },
+  button: { flex: 1, marginHorizontal: 4 },
   subtitle: { fontSize: 18, margin: 16 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 8,
-    padding: 14,
-    marginHorizontal: 16,
-    marginBottom: 12,
-  },
-  emoji: { fontSize: 32, marginRight: 14 },
-  cardText: { flex: 1 },
-  name: { fontSize: 18, fontWeight: 'bold' },
-  time: { color: '#666', marginTop: 4 },
-  arrow: { fontSize: 22, color: '#2196F3' },
 });
